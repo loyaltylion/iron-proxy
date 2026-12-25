@@ -24,17 +24,6 @@ archives:
     formats: ["tar.gz"]
     name_template: "iron-proxy_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
 
-dockers_v2:
-  - id: iron-proxy
-    ids:
-      - iron-proxy
-    images:
-      - "ironsh/iron-proxy"
-    tags:
-      - "{{ .Version }}"
-      - '{{ if not .Prerelease }}latest{{ end }}'
-    dockerfile: Dockerfile.release
-
 checksum:
   name_template: "checksums.txt"
 
